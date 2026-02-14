@@ -1,0 +1,230 @@
+body {
+    margin:0;
+    background: #fff2fc;
+    padding: 1rem;
+}
+
+p,a {
+    font-family: "Poppins", sans-serif;
+}
+
+h1 {
+    color: #680040;
+    font-family: "Edu NSW ACT Cursive", cursive;
+
+}
+
+
+.hero-section {
+    margin-bottom: 5rem;
+}
+
+
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: CENTER;
+}
+
+.potrait-1 {
+    height: 500px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+
+/* ABOUT CONTENT */
+.about-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    line-height: 2rem;
+    max-width: 750px;
+    margin: 0 auto;
+    justify-content: center;
+    padding-bottom: 5rem;
+}
+
+.about-img, .hero-img, .potrait-3{
+  width: 100%;
+  display: flex;
+  justify-content: center; /* centers the img inside this wrapper */
+}
+
+.about-img img, .hero-img img, .potrait-3 img{
+  display: block;          /* removes inline weirdness */
+  width: min(60%, 900px);  /* your “max-width:60%” but cleaner */
+  height: auto;
+}
+
+.about-img img {
+    border: 2px solid black;
+    border-radius: 15px;
+}
+
+@media (min-width: 1200px) {
+    .about-section {
+        flex-direction: row;
+        max-width: 1200px;
+    }
+}
+
+
+/* =========================
+   VALENTINE QUESTION SECTION
+   ========================= */
+
+.question-sec{
+  /* match the soft pink background */
+  padding: clamp(2.25rem, 5vw, 4.5rem) 1.25rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.question-sec .question-content,
+.question-sec .valentine-content{
+  width: min(980px, 100%);
+}
+
+.question-sec .question-content{
+  margin: 0 auto clamp(2rem, 4vw, 3.25rem);
+}
+
+.question-sec .question-content p{
+  margin: 0 auto;
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.75;
+  color: rgba(0,0,0,0.78);
+}
+
+.question-sec .question-content p + p{
+  margin-top: 1.4rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  color: rgba(0,0,0,0.85);
+}
+
+.question-sec .valentine-content h1{
+  margin: 0 auto clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: #680040;
+
+  /* cursive vibe like your screenshot */
+
+  /* big, responsive headline */
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  line-height: 1.05;
+}
+
+.question-sec .button-content{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  flex-wrap: wrap; /* if the screen gets very narrow, they can wrap */
+}
+
+/* shared button styles */
+.question-sec .button-content a{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 40px;
+  padding: 0.95rem 2.4rem;
+
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  border: 1px solid rgba(0,0,0,0.85);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.18);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+  user-select: none;
+}
+
+/* colors */
+.question-sec .btn-1{ background: #18a01e; color: #fff; }
+.question-sec .btn-2{ background: #8b1111; color: #fff; }
+
+/* hover + focus */
+.question-sec .button-content a:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.22);
+  filter: brightness(1.04);
+}
+
+.question-sec .button-content a:active{
+  transform: translateY(0px) scale(0.99);
+}
+
+.question-sec .button-content a:focus-visible{
+  outline: 4px solid rgba(107, 15, 58, 0.35);
+  outline-offset: 4px;
+}
+
+/* slightly tighter spacing on small phones */
+@media (max-width: 420px){
+  .question-sec{ padding: 2rem 1rem; }
+  .question-sec .button-content a{
+    min-width: 2px;
+    padding: 0.9rem 2rem;
+  }
+}
+
+
+
+.celebration-content {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.potrait-3 img {
+    border: 2px solid black;
+    border-radius: 20px;
+}
+
+
+
+
+
+
+/* ==============================
+   MOVING "NO" BUTTON CSS ONLY
+   ============================== */
+
+/* NO starts in its normal spot (next to YES) */
+.btn-2{
+  position: static;
+}
+
+/* JS adds this class the first time it runs away */
+.btn-2.is-running{
+  position: fixed;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  will-change: left, top;
+
+  /* smooth movement */
+  transition: left 280ms ease, top 280ms ease;
+}
+
+/* Touch devices: disable runaway */
+@media (hover: none), (pointer: coarse){
+  .btn-2,
+  .btn-2.is-running{
+    position: static;
+    transform: none;
+    transition: none;
+    z-index: auto;
+  }
+}

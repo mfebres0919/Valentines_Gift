@@ -1,0 +1,89 @@
+body {
+    margin:0;
+    background: #fff2fc;
+    padding: 1rem;
+}
+
+p,a {
+    font-family: "Poppins", sans-serif;
+}
+
+h1 {
+    color: #680040;
+    font-family: "Edu NSW ACT Cursive", cursive;
+
+}
+
+
+.hero-section {
+    margin-bottom: 5rem;
+}
+
+
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: CENTER;
+}
+
+.potrait-1 {
+    height: 500px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+
+/* ABOUT CONTENT */
+.about-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    line-height: 2rem;
+    max-width: 750px;
+    margin: 0 auto;
+    justify-content: center;
+    padding-bottom: 5rem;
+}
+
+.about-img, .hero-img, .potrait-3{
+  width: 100%;
+  display: flex;
+  justify-content: center; /* centers the img inside this wrapper */
+}
+
+.about-img img, .hero-img img, .potrait-3 img{
+  display: block;          /* removes inline weirdness */
+  width: min(60%, 900px);  /* your “max-width:60%” but cleaner */
+  height: auto;
+}
+
+.about-img img {
+    border: 2px solid black;
+    border-radius: 15px;
+}
+
+@media (min-width: 1200px) {
+    .about-section {
+        flex-direction: row;
+        max-width: 1200px;
+    }
+}
+
+
+
+
+.celebration-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.potrait-3 img {
+    border: 2px solid black;
+    border-radius: 20px;
+}
